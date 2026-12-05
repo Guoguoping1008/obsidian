@@ -67,6 +67,7 @@ tags: [index, xuanqiong]
 | P-04 | Upwork 出海变现 | `upwork-opc` | `E:\workspace\upwork` | 🟡 弹药到位,投递未启动 |
 | P-05 | uumit 市场侦察 | `uumit-recon` | `E:\workspace\uumit` | 🟢 红狐持续执行 |
 | P-06 | 《深入理解 AI-Agent》学习 | — | 无(vault 资产) | 🟢 已闭环 |
+| P-07 | **jiandu 自律监督官** | `jiandu`(待登记) | `E:\workspace\jiandu` | 🟡 可行性已评完,结构改造未启动 |
 
 ## 跨公司链接
 
