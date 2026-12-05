@@ -1,0 +1,21 @@
+# Credentials must never be committed.
+#
+# `.git-credentials-temp` held a live GitHub credential. It was tracked
+# by mistake and has been removed from the index; the file itself is
+# left on disk so nothing that reads it breaks.
+.git-credentials*
+*.credentials
+.env
+.env.*
+
+# Obsidian's own workspace state. It is per-machine and it churns.
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
