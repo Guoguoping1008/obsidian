@@ -1,0 +1,145 @@
+{
+  "report_id": "lianghua001-2026-W53-performance-review",
+  "project": "LiangHua001",
+  "period": {
+    "start": "2026-12-01T00:00:00+08:00",
+    "end": "2026-12-07T00:00:00+08:00",
+    "timezone": "Asia/Shanghai"
+  },
+  "generated_at": "2026-12-05T22:55:00+08:00",
+  "status": "core_latency_measured_execution_pending_credentials",
+  "baseline_environment": "offline_replay_plus_local_mock_exchange",
+  "external_exchange_tested": false,
+  "external_exchange_tested_note": "REST endpoints measured; no order was placed, no credential was supplied",
+  "evidence": [
+    {
+      "source": "core/src/ffi.rs and siblings",
+      "date": "2026-12-05",
+      "type": "ffi_panic_guard_audit",
+      "exports_total": 76,
+      "exports_with_panic_guard": 72,
+      "exports_without_guard": 4,
+      "guard_exemptions": [
+        "ffi.rs::lh_last_error",
+        "ffi.rs::lh_last_error_code",
+        "ffi.rs::lh_abi_version",
+        "ffi_restart.rs::lh_restart_last_error_code"
+      ],
+      "guard_exemption_reason": "three read the error slot, which a guard would clear; one returns a constant"
+    },
+    {
+      "source": "docs/reports/weekly/2026-W53-低延迟量化性能周报.md",
+      "date": "2026-12-05",
+      "type": "ffi_panic_guard_fix_and_e2e_check_honesty_fix"
+    }
+  ],
+  "environment": {
+    "server": "49.51.51.52",
+    "hardware": "AMD EPYC 9754, 2 vCPU visible",
+    "os": "Ubuntu 24.04.4 LTS, kernel 6.8.0-124",
+    "rustc": "1.100.0",
+    "python": "3.12.3",
+    "market": "BTCUSDT",
+    "market_data_source": "synthetic replay of a 501-frame capture",
+    "load": "1000 order submissions against a replayed 501-frame capture"
+  },
+  "tests": {
+    "rust_passed": 272,
+    "rust_failed": 0,
+    "rust_skipped": 0,
+    "python_passed_on_server": 322,
+    "python_failed_on_server": 0,
+    "python_skipped_on_server": 0,
+    "python_passed_on_local": 319,
+    "python_skipped_on_local": 3,
+    "python_skip_reason": "the recordings live on the server and are not committed to the repository",
+    "fault_injection_exit_code": 0,
+    "e2e_trading_check_exit_code": 1,
+    "e2e_trading_check_note": "correct failure: no BINANCE_FUTURES_TESTNET_KEY/SECRET in the environment"
+  },
+  "hot_path_benchmarks": {
+    "source": "cargo bench --features c-abi (criterion)",
+    "order_book_apply_diff_1_level_ns": [48.171, 48.303, 48.452],
+    "market_data_parse_depth_diff_20x20_us": [11.772, 11.816, 11.873],
+    "order_book_quote_top20_ns": [85.917, 86.449, 87.273]
+  },
+  "execution_stages": {
+    "source": "exec_bench on the deployment server",
+    "unit": "microseconds",
+    "execution.signal_to_risk": {
+      "count": 1000, "errors": 0,
+      "p50_us": 0.230, "p99_us": 0.339, "p999_us": 0.960, "max_us": 0.960
+    },
+    "execution.risk_to_gateway": {
+      "count": 900, "errors": 100,
+      "p50_us": 1.040, "p99_us": 5.379, "p999_us": 65.888, "max_us": 65.888,
+      "caveat": "this sample mixes the 100 risk-rejected orders with the 900 that passed; it is a mixed distribution, not a single-path tail latency"
+    },
+    "execution.gateway_to_mock_ack": {
+      "count": 900, "errors": 0,
+      "p50_us": 0.859, "p99_us": 4.230, "p999_us": 9.040, "max_us": 9.040
+    },
+    "execution.fill_to_position": {
+      "count": 900, "errors": 0,
+      "p50_us": 0.000, "p99_us": 0.230, "p999_us": 0.870, "max_us": 0.870
+    },
+    "execution.mock_fill_to_report": {
+      "count": 900, "errors": 0,
+      "p50_us": 0.000, "p99_us": 0.230, "p999_us": 0.870, "max_us": 0.870
+    }
+  },
+  "market_data_latency": {
+    "p50_us": null,
+    "p95_us": null,
+    "p99_us": null,
+    "p999_us": null,
+    "jitter": null,
+    "receiver_messages_per_second": null,
+    "packet_loss": null,
+    "out_of_order": null,
+    "websocket_disconnects": null,
+    "reconnect_latency": null,
+    "snapshot_rebuild_latency": null,
+    "note": "not measured this period; the REST reachability check is not a latency measurement"
+  },
+  "strategy": {
+    "compute_p50_us": null,
+    "compute_p95_us": null,
+    "compute_p99_us": null,
+    "compute_p999_us": null,
+    "cpu": null,
+    "memory_bytes": null,
+    "queue_backlog": null,
+    "criterion_benchmark": "run_for_hot_path_only"
+  },
+  "venue_reachability": {
+    "measured_at": "2026-12-05",
+    "server": "49.51.51.52",
+    "binance_futures_testnet_base": "https://testnet.binancefuture.com",
+    "path_caveat": "the /api prefix 301-redirects to the demo web UI; the working path has no /api",
+    "endpoints": [
+      {"path": "fapi/v1/time", "http": 200, "body": "{\"serverTime\":1796482382490}", "verdict": "alive"},
+      {"path": "fapi/v1/ping", "http": 200, "body": "{}", "verdict": "alive"},
+      {"path": "fapi/v1/exchangeInfo", "http": 200, "verdict": "alive, richer than previously recorded"},
+      {"path": "fapi/v1/ticker/price?symbol=BTCUSDT", "http": 200, "body": "{\"price\":\"43075.60\"}", "verdict": "alive"},
+      {"path": "fapi/v1/openOrders", "http": 401, "code": -2014, "verdict": "endpoint alive, needs a well-formed key"},
+      {"path": "fapi/v1/depth?symbol=BTCUSDT&limit=3", "http": 400, "code": -4021, "verdict": "endpoint alive, the parameter was invalid"},
+      {"path": "fapi/v1/account", "http": 404, "code": -5000, "verdict": "not deployed on the testnet"}
+    ],
+    "comparison": [
+      {"host": "api.binance.com", "http": 451, "verdict": "platform eligibility policy, not IP geography (ADR-0006 supersedes ADR-0003)"},
+      {"host": "demo-fapi.binance.com", "http": 451, "verdict": "same"},
+      {"host": "testnet.binance.vision", "http": 451, "verdict": "same"},
+      {"host": "data-api.binance.vision", "http": 200, "verdict": "spot mirror still reachable"}
+    ],
+    "websocket_tested": false
+  },
+  "open_gaps": [
+    {"id": 1, "gap": "no real order placed: no BINANCE_FUTURES_TESTNET_KEY/SECRET", "priority": "P0", "status": "blocked"},
+    {"id": 2, "gap": "no single-path tail latency for risk_to_gateway; the sample mixes accepted and rejected orders", "priority": "P1", "status": "open"},
+    {"id": 3, "gap": "websocket market data channel not measured this period", "priority": "P1", "status": "open"},
+    {"id": 4, "gap": "receive latency and strategy compute latency not measured", "priority": "P2", "status": "open"},
+    {"id": 5, "gap": "liquidation / forced-liquidation path still absent from the risk engine", "priority": "P1", "status": "open"}
+  ],
+  "note": "A null in this file means 'not measured', never 'zero'. Every non-null value comes from a command run on the deployment server on 2026-12-05."
+}

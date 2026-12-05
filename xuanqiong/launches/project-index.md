@@ -131,12 +131,22 @@ W49 报告的缺口 6 —— 「执行网关本身尚未暴露给 Python」—�
 | ADR-0005 | Python 调 Rust 核心(C ABI,ABI 版本必须校验) | Accepted |
 | ADR-0006 | 交易所接入选型实测(币安/OKX/Gate/Bitget/Bybit) | Accepted |
 
-**周报轨迹**:`W46 低延迟量化性能周报` → `W47 BaselineV1 性能基线` → `W48 P0-B 故障注入与恢复验证` → `W49 P1 策略引擎与 FFI 边界验证` → `W50 执行网关接入与服务器实测验证` → `W51 真实行情长录制与多策略参数研究` → `W52 恢复链路暴露给 Python`
+**周报轨迹**:`W46 低延迟量化性能周报` → `W47 BaselineV1 性能基线` → `W48 P0-B 故障注入与恢复验证` → `W49 P1 策略引擎与 FFI 边界验证` → `W50 执行网关接入与服务器实测验证` → `W51 真实行情长录制与多策略参数研究` → `W52 恢复链路暴露给 Python` → **`W53 两个边界缺陷修复 + 通道复核`**
 
 > 周报正文:`docs/reports/weekly/`(活文档)/ `xuanqiong/archive/lianghua001/`(2026-12-05 快照,13 份)。
 > ADR-0006 的归因更正了 ADR-0003:451 是平台资格策略,不是 IP 辖区问题。
 
 **已抓出并修复的真实缺陷(值得单独看 —— 全部是"缺失的检查"型)**
+
+> **W53 新增两条**(2026-12-05):
+> 8. **panic 可穿过 FFI 边界** —— 守卫 `guarded` 返回 `c_int`,所以返回 `LhBuffer`/`i64`
+>    的导出**根本用不了它**,27 个导出(含下单路径 `lh_execution_submit`)无 `catch_unwind` 保护。
+>    修法:守卫按返回类型分三份(`guarded`/`guarded_buffer`/`guarded_value`),
+>    **76 个导出 72 个受保护**,4 个按设计豁免(3 个读错误槽,包了会把要返回的消息清掉;1 个返回常量)。
+>    附带发现:`guarded` 曾在 5 个文件各有一份且**行为已漂移**(ffi.rs 那份清错误槽、其余不清)→ 合并为一份。
+> 9. **e2e 检查的 settle 步骤无条件报 PASS** —— 订单挂在市场外本就不该成交,
+>    `wait_for_order` 超时**返回最后状态**而非抛异常,于是「还在 working」被报成「已成交」。
+>    后面 `reconcile` 兜住了整体结果,但**那一行是读者会照着行动的假话**。
 
 1. **FFI-1 越界读**:`lh_last_error()` 返回 Rust `String::as_ptr()`,**String 无尾部 NUL**,Python `c_char_p` 一直扫到堆里的 0 字节 → 无界越界读。症状:单跑通过、全量跑随机失败(8/12 次消息带垃圾字节)。修法:`set_error` 存消息时补 NUL。ABI 签名不变。
 2. **Windows `.exe` 后缀致 6 个 parity 测试静默 skip**:`target/release/parity` 在 Windows 上是 `parity.exe` → 找不到 → `pytest.skip` → **报告全绿,实际一次都没比对过**。修法:`_rust_binary()` helper + 找不到时 `pytest.fail()` 而非 skip。

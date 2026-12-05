@@ -163,8 +163,8 @@ py/lianghua/  Python 控制面(core_ffi / execution_ffi / baseline / backtest / 
 | 类型 | 路径 |
 |---|---|
 | ADR | `docs/adr/ADR-0003-binance-endpoint-selection.md`、`ADR-0004-fault-injection-strategy.md`、`ADR-0005-python-calls-rust-core.md`、`ADR-0006-exchange-venue-selection.md` |
-| 周报 | `docs/reports/weekly/` W46 / W47 BaselineV1 / W48 P0-B / W49 P1 / W50 执行网关接入与服务器实测验证 / W51 真实行情长录制与多策略参数研究 / W52 恢复链路暴露给 Python |
-| 周报(vault 归档) | `xuanqiong/archive/lianghua001/` —— W46~W52 共 13 份,含每周性能周报与专项验证报告 |
+| 周报 | `docs/reports/weekly/` W46 / W47 BaselineV1 / W48 P0-B / W49 P1 / W50 执行网关接入与服务器实测验证 / W51 真实行情长录制与多策略参数研究 / W52 恢复链路暴露给 Python / **W53 两个边界缺陷修复 + 通道复核** |
+| 周报(vault 归档) | `xuanqiong/archive/lianghua001/` —— W46~W53 共 15 份,含每周性能周报与专项验证报告 |
 | 计划 | `docs/plans/P0-B-故障注入-详细拆解.md`、`P1-策略引擎与真实数据验证.md` |
 | 决策 memo | `D:/Program Files/obsidian/db/obsidian/xuanqiong/launches/lianghua001-baseline-v1-decision-memo.md` |
 | 项目上下文 | `docs/knowledge/lianghua001-context.md` + `.json` |
