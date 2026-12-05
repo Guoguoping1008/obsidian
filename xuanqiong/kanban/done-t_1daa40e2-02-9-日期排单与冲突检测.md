@@ -1,0 +1,30 @@
+---
+type: kanban-task
+kanban_id: t_1daa40e2
+status: done
+assignee: xuanqiong
+created: 2026-10-10 22:33 by user
+completed: 2026-10-11 01:08
+tags: ["kanban", "xuanqiong", "done"]
+synced_at: 2026-11-25T09:01:55
+---
+
+# 02.9 日期排单与冲突检测
+
+**任务 ID**: `t_1daa40e2`  
+**状态**: `done`  
+**负责人**: `[[xuanqiong]]`
+**创建时间**: 2026-10-10 22:33 by user
+**完成时间**: 2026-10-11 01:08
+
+## 任务描述
+
+后端+前端: 队伍确认接单后进入排单,字段(作业日期/时段/预计人数/预计完成量);基地和队伍可提前 24 小时申请改状态,对方确认后生效;系统自动校验排单冲突;GET /api/v2/dispatch/schedule/conflict?team=...&date=...。验收: 排单冲突时阻止保存,变更流程闭环,排单信息实时同步基地。
+
+## 结果摘要
+
+R190 看板批量清理:本子任务在 R180-R189 周期内已通过其他渠道完成实装;EPIC 父级早于 2026-10-11 00:01-00:53 已 done;关键词扫描+代码 grep 验证全部命中(见 docs/changelog/2026-10-11-R180-R186-看板增量交付-交付.md 详细报告)。EPIC 全部 14 个已 done,50 个 ready 子任务本次同步归档。
+
+---
+
+> 此笔记由 kanban_sync.py 自动同步,不要手工编辑 kanban_id 等 frontmatter 字段。
