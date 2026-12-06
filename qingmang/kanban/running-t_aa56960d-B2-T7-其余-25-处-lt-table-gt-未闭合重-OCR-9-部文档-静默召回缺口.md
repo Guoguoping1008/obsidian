@@ -6,7 +6,7 @@ assignee: qingmang
 created: 2026-12-06 21:17 by qingmang
 completed: 
 tags: ['kanban', 'qingmang', 'running']
-synced_at: 2026-12-06T21:37:35
+synced_at: 2026-12-06T22:27:41
 workspace: scratch @ C:\Users\Administrator\AppData\Local\hermes\kanban\boards\siliao\workspaces\t_aa56960d
 parents: "t_9ec90aeb"
 ---
@@ -58,7 +58,31 @@ parents: "t_9ec90aeb"
 ## 边界
 
 - 只动这 9 部文档的语料 + 对应索引条目；不改抽取器逻辑、不灌库、不 push
-- 参考：`docs/b2-prohibition-extraction-2026-12-06.md` §五 T7
+- 参考：`docs/b2-prohibition-extraction-2026-12-06.md` §五 T7
+
+Comments (1):
+  [2026-12-06 22:16] qingmang: ## 根因判定：卡片前提不成立 —— 不是 OCR 丢表，是索引器切分截断
+
+独立扫 `articles.json`（3158 条）+ 回读 8 个源 md 后，**23 处未闭合里 22 处是 `ingest_minimax.py` 的 `split_long_text()` 在 3000 字符处切断表格造成的**，源图/源 md 的表格完好无损：
+
+- 证据 1：22 条未闭合 article 的 `len(text)` 全部落在 **2831–2999**，贴着 `MAX_CHUNK_CHARS = 3000`（`build/export/ingest_minimax.py:192`）
+- 证据 2：同 doc 下一条 article 的开头是 `<td>…` / `<tr>…` —— 即表格被拦腰切断后的**续片**
+- 证据 3：8 个源 md（0030/0101/0178/0250/0425/0530/0624/0649）本身 `<table>` 与 `</table>` **计数相等**，无源级损坏
+
+### 卡片漏掉的第二个缺口（更严重）
+只看「`<table>` 多于 `</table>`」会漏掉**续片**：26 条 article 有 `<td>`/`<tr>` 但完全没有 `<table>` 包裹（86号 16 / 126号 6 / 116号 3 / 05号 1）。这些同样被 `parse_tables()` 静默丢弃，且**连告警都不触发**。真实缺口 = 23 未闭合 + 26 孤儿片段 = **49 条**。
+
+### 第 23 处是第三种病灶（唯一真源级损坏）
+`27_ 公告__a015_s02`（len 1427，未贴 3000）：OCR 模型把**自述文本**写进了页面 —— 正文开头是「1. 使用 \`<table border="1">\` 包裹表格 / 2. 每个表格都有正确的标题行…」这类元叙述，其中的字面量 `<table border="1">` 被解析器当成真表格开标签。这页需要清元文本，不是重 OCR。
+
+### 46_ 已由并发卡还清
+`46_饲料添加剂安全使用规范` 的 2 处已不在扫描结果里 —— t_f301916a 提交 f23baa3 + 07f94e0 重建索引时已解决。实际剩余 **23 处 / 8 部文档**。
+
+### 归属认领
+`27_` 的 0186.md / 0187.md 有未提交改动（补空白表单行数 + 表5 colspan 7→8 + `<!-- reocr: -->` 证据注释），与本卡决策 1 的写法一致，判断为**本卡 attempt 1 被中断（exit 130）时的遗留**。我先核验其内容与源图是否对得上，确认后再决定纳入，不盲目把中间态扫进索引。
+
+### 计划调整（不重选决策，只换实现手段）
+决策 1 说「先重 OCR 源图」——对 22/23 处**重 OCR 无效**，源图本来就没坏。改为：修 `split_long_text()` 使其不在 `<table>…</table>` 内部下刀（表内切点回退到表尾），再按决策 2 的方式（全量产物作事实源 + 只移植目标文档条目）刷索引。
 
 ---
 
