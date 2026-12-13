@@ -2,7 +2,7 @@
 type: profile-snapshot
 section: config
 company: qingmang
-created: 2026-12-13T23:05:21
+created: 2026-12-13T23:08:33
 source_path: "C:\Users\Administrator\AppData\Local\hermes\profiles\qingmang\config.yaml"
 tags: [meta, profile, config]
 ---
@@ -64,9 +64,9 @@ compression:
   protect_last_n: 20
   min_tail_user_messages: 1
   max_attempts: 3
-  proactive_prune_tokens: 0
+  proactive_prune_tokens: ***
   proactive_prune_min_result_chars: 8000
-  proactive_prune_min_reclaim_tokens: 4096
+  proactive_prune_min_reclaim_tokens: ***
   protect_first_n: 3
   codex_gpt55_autoraise: true
   codex_app_server_auto: native

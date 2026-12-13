@@ -2,13 +2,13 @@
 type: profile-snapshot
 company: qingmang
 role: CTO(RAG)
-created: 2026-12-13T23:05:21
+created: 2026-12-13T23:08:33
 tags: [meta, profile, snapshot]
 ---
 
 # 青芒(qingmang) · CTO(RAG)
 
-> Hermes profile 快照 —— 由 `export_profiles.py` 生成于 2026-12-13 23:05
+> Hermes profile 快照 —— 由 `export_profiles.py` 生成于 2026-12-13 23:08
 
 ## 基本信息
 
@@ -18,7 +18,7 @@ tags: [meta, profile, snapshot]
 | Profile ID | `qingmang` |
 | 角色 | **CTO(RAG)** |
 | 工作目录 | `D:/Program Files/obsidian/db/obsidian/qingmang/` |
-| 模型 | MiniMax-M3(minimax-cn) |
+| 模型 | MiniMax-M4(minimax-cn) |
 | 默认状态 | active |
 
 ## 配置来源

@@ -2,7 +2,7 @@
 type: profile-snapshot
 section: config
 company: xuanqiong
-created: 2026-12-13T23:05:21
+created: 2026-12-13T23:08:33
 source_path: "C:\Users\Administrator\AppData\Local\hermes\profiles\xuanqiong\config.yaml"
 tags: [meta, profile, config]
 ---
@@ -64,9 +64,9 @@ compression:
   protect_last_n: 20
   min_tail_user_messages: 1
   max_attempts: 3
-  proactive_prune_tokens: 0
+  proactive_prune_tokens: ***
   proactive_prune_min_result_chars: 8000
-  proactive_prune_min_reclaim_tokens: 4096
+  proactive_prune_min_reclaim_tokens: ***
   protect_first_n: 3
   codex_gpt55_autoraise: true
   codex_app_server_auto: native
@@ -119,8 +119,8 @@ command_allowlist:
   - cloud metadata endpoint access (instance credentials)
   - cua:click:foreground
   - cua:focus_app:background
-  - cua:***
-  - cua:***
+  - cua:key:background
+  - cua:key:foreground
   - cua:scroll:foreground
   - cua:set_value:background
   - cua:type:foreground
@@ -282,11 +282,11 @@ known_builtin_toolsets:
 sessions:
   auto_prune: true
 
-# ── Named custom provider: ***
+# ── Named custom provider: local FreeLLMAPI (unified key, Anthropic Messages) ──
 providers:
   freellmapi:
     base_url: http://127.0.0.1:31415
-    key_env: FREELLMAPI_API_KEY
+    key_env: ***
     api_mode: anthropic_messages
     default_model: sensenova-6.8-flash-lite
 
@@ -295,12 +295,12 @@ fallback_providers:
   - provider: custom:freellmapi
     model: sensenova-6.8-flash-lite
     base_url: http://127.0.0.1:31415
-    key_env: FREELLMAPI_API_KEY
+    key_env: ***
     api_mode: anthropic_messages
   - provider: custom:freellmapi
     model: glm-5.2
     base_url: http://127.0.0.1:31415
-    key_env: FREELLMAPI_API_KEY
+    key_env: ***
     api_mode: anthropic_messages
 
 # MiniMax CN 双订阅轮换: 优先 MINIMAX_CN_API_KEY (priority 0), 429 时自动切 MINIMAX_CN_API_KEY_2
