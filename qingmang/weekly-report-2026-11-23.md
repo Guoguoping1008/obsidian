@@ -481,3 +481,29 @@ W47 P2 第 26 项(周报文件名治理,截止 11/21)本周**部分完成**:
 > **关联文件**:`docs/project-status-2026-11-17.md`(本周现状报告,A5 项自认 ADR-004 未转态)· `docs/data-quality-report-2026-11-16.md`(本周 25 项体检)· `docs/adr/0001-fts5-trigram-search.md`(L57 仍写「推迟 bge 接入」)· `docs/adr/0004-ddd-bounded-contexts.md`(仍 Proposed)· `docs/unfinished-features.md`(#3 37 规则 ⏳ 等人,#3b 387 目录 ⏳ 等人)· `evals/minimax_retrieval_report.md` · `evals/citation_accuracy_report.md` · `evals/qa_faithfulness_report.md`(mock)· `query/worker/src/domain/inquiry/citation-validator.service.ts`(:56-81 只验下标)· `query/worker/src/interfaces/acl/llm-stream.acl.ts`(:50-63 不读 reasoning)· `query/worker/src/interfaces/acl/llm.acl.ts`(:127 `DEFAULT_MAX_TOKENS = 16000`)· `build/export/quality_report.py`(本周 702 行)· `build/export/fix_html_entities.py`(本周 137 行)。
 > 生产地址:前端 `https://siliao-web.pages.dev` · API `https://siliao-api.guoguoping.workers.dev`(本机直连被 DNS 污染) · bge `https://ns.hbnongfengyuan.cn`(宿主 `47.108.112.118`) · D1 `siliao-db`
 > 反向链接:[[青芒]] · [[青芒 CTO]] · [[CTO]] · [[RAG]] · [[siliao · 农业饲料法规 RAG 知识库]] · [[Embedding 模型]] · [[Reranking]] · [[评测体系]] · [[Chunking 策略]] · [[向量数据库]] · [[LLM 集成]]
+
+---
+
+## 🔴 知识图谱体检异常(2026-12-13 22:00 · graph-audit cron)
+
+> 报告:`_graph/audit-report.md` · 脚本:`E:/workspace/home-config/scripts/graph_audit.py` · 全 vault 448 节点
+
+| 指标 | 告警阈值 | 实测 | 判定 |
+|---|---|---|---|
+| 孤立节点 | >10 | **208**(占 46.4%) | 🔴 超阈值 20.8 倍 |
+| 死链 | >150 | **367** | 🔴 超阈值 2.4 倍 |
+| 跨公司链接 | <80 | **131** | 🟢 正常 |
+
+(报告文件里写的是 209 / 370 / 131 / 449 —— 多出的 1 个节点、1 个孤立、3 条死链是上一版报告自身被当成节点扫进去了,见下方口径提醒。)
+
+**根因只有一个,不是 367 个问题**:220 条死链(60%)指向 3 个不存在的笔记 —— `xuanqiong` 128 · `qingmang` 88 · `honghu` 4。vault 里只有同名目录、没有同名 `.md`,Obsidian 同样解析不了。
+
+**连带效应**:128 张 kanban 卡(玄穹 123 · 青芒 3 · 红狐 2)唯一的出链就是这条文件夹链接,因此同时被判成"孤立节点"。**修这 3 个目标,死链 −220、孤立节点 −128 一起兑现**(建 3 个文件夹笔记,或统一改指已有的 `玄穹` / `青芒` 实体页)。
+
+**其余 147 条死链**:`_graph/entities/Specialist Redirects.md` 28(specialist 页未建)· `erupt/README.md` 19(仓库相对路径写法,vault 里需补 `erupt/` 前缀)· siliao 项目主页+索引 17 · `LLM-Wiki 演示节点索引` 9 · 两家 `index.md` 13 · `_profiles/*/summary.md` 12。
+
+**真·零链接 76 个**:`erupt/profile` 25 · `xuanqiong/archive` 19 · `xuanqiong/library` 11 · `erupt/projects` 7。
+
+**口径提醒(脚本 2 个缺陷,本次未改)**:
+1. `generated:` frontmatter 硬编码 `2026-08-28T22:30:00` —— 本次报告的生成日期是错的。
+2. 报告自身被当成节点扫描(死链示例写在反引号里也被正则吃到):本次写入后立刻复扫,死链变成 **388**(报告自引用 21 条)、孤立 208。同一份图谱连跑两次数字会漂。剔除报告自引用的干净口径即上表:**节点 448 · 孤立 208 · 死链 367 · 跨公司 131**。
