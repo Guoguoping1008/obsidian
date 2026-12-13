@@ -2,7 +2,7 @@
 type: profile-snapshot
 section: soul
 company: qingmang
-created: 2026-11-22T23:31:32
+created: 2026-12-13T23:05:21
 source_path: "C:\Users\Administrator\AppData\Local\hermes\profiles\qingmang\SOUL.md"
 tags: [meta, profile, soul]
 ---

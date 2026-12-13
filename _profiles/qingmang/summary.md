@@ -2,13 +2,13 @@
 type: profile-snapshot
 company: qingmang
 role: CTO(RAG)
-created: 2026-11-22T23:31:32
+created: 2026-12-13T23:05:21
 tags: [meta, profile, snapshot]
 ---
 
 # 青芒(qingmang) · CTO(RAG)
 
-> Hermes profile 快照 —— 由 `export_profiles.py` 生成于 2026-11-22 23:31
+> Hermes profile 快照 —— 由 `export_profiles.py` 生成于 2026-12-13 23:05
 
 ## 基本信息
 
@@ -24,19 +24,19 @@ tags: [meta, profile, snapshot]
 ## 配置来源
 
 - Hermes 配置:`%LOCALAPPDATA%\hermes\profiles\qingmang\config.yaml`
-- SOUL: [[_profiles/qingmang/SOUL]]
-- 配置: [[_profiles/qingmang/config]]
-- 编排者: [[_profiles/qingmang/orchestrator]]
+- SOUL: `[[qingmang-SOUL]]`
+- 配置: `[[qingmang-config]]`
+- 编排者: `[[qingmang-orchestrator]]`
 
 ## 规模统计
 
 | 维度 | 数量 |
 |---|---|
 | 编排者 | 1 |
-| Specialists(业务类) | **9** |
-| Kanban 任务(已完成) | 3 |
-| Kanban 任务(进行中) | 0 |
-| Kanban 任务(总计) | 3 |
+| Specialists(业务类) | **10** |
+| Kanban 任务(已完成) | 29 |
+| Kanban 任务(进行中) | 8 |
+| Kanban 任务(总计) | 37 |
 
 ## 业务一句话
 
@@ -44,15 +44,14 @@ tags: [meta, profile, snapshot]
 
 ## 跨公司协作
 
-详见 [[_profiles/qingmang/cross-refs]]
+详见 `[[qingmang-cross-refs]]`
 
 ## 详情
 
-- [[_profiles/qingmang/SOUL]] —— 公司身份定义
-- [[_profiles/qingmang/config]] —— 配置文件
-- [[_profiles/qingmang/orchestrator]] —— 编排者技能
-- [[_profiles/qingmang/specialists]] —— specialists 清单
-- [[_profiles/qingmang/kanban-stats]] —— 当前任务状态
-- [[_profiles/qingmang/cross-refs]] —— 跨公司引用关系
+- `[[qingmang-SOUL]]` —— 公司身份定义
+- `[[qingmang-config]]` —— 配置文件
+- `[[qingmang-orchestrator]]` —— 编排者技能
+- `[[qingmang-specialists]]` —— specialists 清单
+- `[[qingmang-kanban-stats]]` —— 当前任务状态
 
 > 本文件由自动脚本生成。修改 SOUL/config/orchestrator 请直接编辑 `%LOCALAPPDATA%\hermes\profiles\qingmang\` 下的源文件。

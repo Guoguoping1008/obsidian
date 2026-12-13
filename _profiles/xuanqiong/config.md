@@ -2,7 +2,7 @@
 type: profile-snapshot
 section: config
 company: xuanqiong
-created: 2026-11-22T23:31:32
+created: 2026-12-13T23:05:21
 source_path: "C:\Users\Administrator\AppData\Local\hermes\profiles\xuanqiong\config.yaml"
 tags: [meta, profile, config]
 ---
@@ -12,8 +12,14 @@ tags: [meta, profile, config]
 > 从 `C:\Users\Administrator\AppData\Local\hermes\profiles\xuanqiong\config.yaml` 复制。含 key/token/secret 的字段值已隐藏为 `***`。
 
 ```yaml
+hooks:
+  pre_llm_call:
+    - id: ai-profile
+      type: command
+      command: C:/Users/Administrator/AppData/Local/hermes/agent-hooks/inject-ai-profile.py
+      timeout: 20
 model:
-  default: MiniMax-M3
+  default: MiniMax-M4
   provider: minimax-cn
   base_url: https://api.minimaxi.com/anthropic
 database:
@@ -23,6 +29,8 @@ runtime:
 agent:
   workdir: D:/Program Files/obsidian/db/obsidian/xuanqiong
   profile_name: xuanqiong
+  system_prompt: 始终使用简体中文回复：正文、总结、进度更新一律使用中文；用户的提问、命令、代码、标识符、文件路径和引用原文保持原样，不翻译。
+  reasoning_effort: max
 terminal:
   backend: local
   cwd: .
@@ -80,11 +88,14 @@ display:
   cleanup_progress: false
   long_running_notifications: true
   busy_ack_detail: true
+  language: zh
 stt:
   enabled: true
-  language: en
+  language: zh
   local:
     model: base
+    device: cpu
+    compute_type: int8
   openai:
     model: whisper-1
     language: ''
@@ -97,12 +108,15 @@ memory:
   nudge_interval: 10
 delegation:
   max_iterations: 250
+  provider: minimax-cn
+  model: MiniMax-M4
 skills:
   external_dirs:
     - C:/Users/Administrator/.omh/skills
   creation_nudge_interval: 15
 command_allowlist:
   - access to Hermes secrets (Windows path)
+  - cloud metadata endpoint access (instance credentials)
   - cua:click:foreground
   - cua:focus_app:background
   - cua:***
@@ -110,9 +124,16 @@ command_allowlist:
   - cua:scroll:foreground
   - cua:set_value:background
   - cua:type:foreground
+  - delete in root path
   - execute_code
   - force kill processes (taskkill /F)
+  - overwrite system file via tee
+  - pipe remote content to shell
+  - recursive delete
+  - reverse shell via /dev/tcp or /dev/udp redirect
   - script execution via -e/-c flag
+  - script execution via heredoc
+  - sudo with privilege flag (stdin/askpass/shell/list)
 plugins:
   enabled:
     - omh
@@ -285,4 +306,9 @@ fallback_providers:
 # MiniMax CN 双订阅轮换: 优先 MINIMAX_CN_API_KEY (priority 0), 429 时自动切 MINIMAX_CN_API_KEY_2
 credential_pool_strategies:
   minimax-cn: fill_first
+tts:
+  edge:
+    voice: zh-CN-XiaoxiaoNeural
+  streaming:
+    min_len: 6
 ```

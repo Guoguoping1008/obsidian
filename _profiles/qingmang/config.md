@@ -2,7 +2,7 @@
 type: profile-snapshot
 section: config
 company: qingmang
-created: 2026-11-22T23:31:32
+created: 2026-12-13T23:05:21
 source_path: "C:\Users\Administrator\AppData\Local\hermes\profiles\qingmang\config.yaml"
 tags: [meta, profile, config]
 ---
@@ -12,8 +12,14 @@ tags: [meta, profile, config]
 > 从 `C:\Users\Administrator\AppData\Local\hermes\profiles\qingmang\config.yaml` 复制。含 key/token/secret 的字段值已隐藏为 `***`。
 
 ```yaml
+hooks:
+  pre_llm_call:
+    - id: ai-profile
+      type: command
+      command: C:/Users/Administrator/AppData/Local/hermes/agent-hooks/inject-ai-profile.py
+      timeout: 20
 model:
-  default: MiniMax-M3
+  default: MiniMax-M4
   provider: minimax-cn
   base_url: https://api.minimaxi.com/anthropic
 database:
@@ -23,6 +29,8 @@ runtime:
 agent:
   workdir: D:/Program Files/obsidian/db/obsidian/qingmang
   profile_name: qingmang
+  system_prompt: 始终使用简体中文回复：正文、总结、进度更新一律使用中文；用户的提问、命令、代码、标识符、文件路径和引用原文保持原样，不翻译。
+  reasoning_effort: xhigh
 terminal:
   backend: local
   cwd: .
@@ -80,11 +88,18 @@ display:
   cleanup_progress: false
   long_running_notifications: true
   busy_ack_detail: true
+  language: zh
+  pet:
+    enabled: true
+    slug: daemon-dumpling
+    scale: 0.5
 stt:
   enabled: true
-  language: en
+  language: zh
   local:
-    model: base
+    model: medium
+    device: cpu
+    compute_type: int8
   openai:
     model: whisper-1
     language: ''
@@ -105,7 +120,10 @@ command_allowlist:
   - access to Hermes secrets (Windows path)
   - cua:focus_app:background
   - delete in root path
+  - force kill processes (Stop-Process -Force)
+  - force kill processes (taskkill /F)
   - script execution via -e/-c flag
+  - script execution via heredoc
 plugins:
   enabled:
     - omh
@@ -257,4 +275,11 @@ sessions:
 # MiniMax CN 双订阅轮换: 优先 MINIMAX_CN_API_KEY (priority 0), 429 时自动切 MINIMAX_CN_API_KEY_2
 credential_pool_strategies:
   minimax-cn: fill_first
+tts:
+  edge:
+    voice: zh-CN-XiaoxiaoNeural
+  streaming:
+    min_len: 6
+desktop:
+  font_family: ''
 ```

@@ -2,7 +2,7 @@
 type: profile-snapshot
 section: orchestrator
 company: qingmang
-created: 2026-11-22T23:31:32
+created: 2026-12-13T23:05:21
 source_path: "C:\Users\Administrator\AppData\Local\hermes\profiles\qingmang\skills\qingmang-orchestrator\SKILL.md"
 tags: [meta, profile, orchestrator]
 ---
@@ -168,6 +168,28 @@ metadata:
 本地 eval 静默退化成非生产路径(指标不代表生产)/ 响应体被 shell 插件改写 /
 路径参数未 URL 编码 / 带括号中文的实体名 / 宽表格在手机端横向溢出及其滚动容器修法。
 
+## 方案 / 合同 ↔ 已实现 的差距比对
+
+用户说「分析这份方案,比对已经实现的」「按这个方案还差多少」「这个合同能不能接」时,
+这是**另一类活**,不是项目状态汇报 —— 被比对的对象可能是**别的项目、别的合同**。
+
+详细方法(身份核对 / 合同条款提取 / 逐模块可复用度两栏表 / 语料覆盖取证)见
+`references/proposal-vs-implementation-gap.md`。四条硬纪律:
+
+- **先核对这份文档属于谁** —— 仓库里躺着的方案/合同可能是**另一个甲方、另一个合同**,
+  与本仓库只共享部分资产。核对签约主体 + 合同编号 + 部署形态后再谈比对,
+  否则会把两个系统的差距算成一个项目的缺口。
+- **约束以合同与验收表为准,不以方案概览为准** —— 概览是给领导看的;
+  验收表里带数字或可判定的条款(数量下限 / 响应时间上限 / 非黑箱 /
+  本地化更新 / 无技术锁定 / 源码密钥移交)才是会被逐项打勾的。抄成比对清单逐条对。
+- **「可复用度」必须拆成资产与能力两栏** —— 语料/数据齐备 ≠ 功能可用。
+  一个模块写「可复用 80%」会掩盖「可复用的是语料,规则一条都没有」;
+  资产齐备而能力为零是「地基在、房子没盖」,排期口径与「差数据」完全不同。
+- **冲突要拿实测数字说话** —— 部署形态(公网托管 + 几条公网依赖 vs 内网零外网)、
+  性能上限 vs 实测延迟、数量下限 vs 实际条数**且实际条数里有多少落在要求的口径内**。
+  ⚠️ **条数接近但口径零重叠是最容易漏判的一档** —— 实测 37 条规则对 50 条下限,
+  看着只差 13 条,实际 37 条全在另一个口径里,要求的那一类是 0 条。
+
 ## 「研究新方向」的产出不是报告 —— 是「报告 + 工程动作 + 路线重排」
 
 用户说「研究国内外新方向,对照现状有什么可引入」「根据调研结果再次输出架构」时,
@@ -294,20 +316,45 @@ md + html 双份(技术档案)→ 一页 docx(领导简报)→ 一页 docx + 架
 
 ### 委派操作
 
+`hermes kanban` 是 SQLite 持久板,**一个 board 一条独立队列**(各有自己的 DB、工作区目录、派发循环)。动手前先 `hermes kanban boards` 看当前板是谁 —— 当前板很可能是**别的项目**的工作流,把任务倒进去等于污染别人的队列。
+
+⚠️ **`--board` 必须写在子命令之前**:`hermes kanban --board <slug> create ...`。写在后面会被当成未识别参数直接报错。
+⚠️ **不要用 `boards switch` 改全局当前板** —— 那会影响用户其他项目的 CLI 调用。每条命令显式带 `--board`。
+
 ```bash
-# 1. 创建任务,明确委派目标 profile
-hermes kanban create   --title "为玄穹独立站设计 RAG 知识库"   --description "..."   --assignee qingmang
+# 1. 建项目专用板(一次)
+hermes kanban boards create <slug> --name "<显示名>" --default-workdir "<绝对路径>"
 
-# 2. qingmang profile 的 daemon 会自动 claim 这个任务
-#    (需要在 qingmang profile 下运行 hermes kanban daemon)
+# 2. 建主卡 + 子卡
+#    title 是位置参数;正文走 --body / --body-file;**没有 --title / --description**
+hermes kanban --board <slug> create "主任务标题" --assignee qingmang --body "..."
+hermes kanban --board <slug> create "子任务标题" --assignee qingmang --parent <主卡id> \
+  --idempotency-key "<项目>-<日期>-<键>" --body "..."
 
-# 3. 跟踪进度
-hermes kanban show <task-id>
-hermes kanban list --assignee qingmang
-
-# 4. 完成后会跨 profile 通知
-hermes kanban tail <task-id>
+# 3. 跟踪
+hermes kanban --board <slug> list
+hermes kanban --board <slug> show <task-id>
 ```
+
+⚠️ **有父卡的子卡会停在 `dependency_wait`,父卡完成前不会被自动派发** —— 这本身就是防误跑的闸门,建完卡不必再手动冻结。
+⚠️ **`block` 在 `dependency_wait` 状态下会失败**(只把理由写成 BLOCKED 评论,状态不变)。要留「为什么不能自动跑」,直接 `comment` 写进卡里,别指望 `block` 改状态。
+⚠️ **批量建卡带 `--idempotency-key`** —— 脚本重跑不会造出重复卡。
+
+### 分派子任务执行(本 profile 自己派)
+
+**板上的卡不会自己跑**:没有原生 `kanban_dispatch` 工具,自动派发要求网关开 `kanban.dispatch_in_gateway`;没开时唯一可观测的路径是**自己用 `delegate_task` 派发**,并在卡上 `comment` 记下派发事实(派发 id、模型、约束),结果回来再 `comment` 结果。
+
+⚠️ **派发前先设模型路由,且必须与 `delegate_task` 在同一轮** —— 路由在轮末会被还原,提前设的等于没设。同一类任务(全编码 / 全复核)合并进**一次** `delegate_task`,它们共用一个路由;不同类分轮派。
+
+```python
+# 同一轮内:先设路由,再派发
+tool_call("omh_delegate_route", {"action": "set", "category": "capable",
+                                 "model": "<编码模型>", "provider": "<provider>"})
+delegate_task(tasks=[...])   # 全部子任务共用上面的路由
+```
+
+⚠️ **约束要写死在子任务的 context 里** —— 子任务不知道对话历史。安全边界逐条写清:不得做 git 写操作、不得写生产、只允许新建哪些文件、必须真跑验证并回读产物。少写一条,就可能被「顺手」提交或改坏既有文件。
+⚠️ **派发与复核用不同模型** —— 派发用编码模型,结果回来后换复核模型独立检验,通过才在板上 `complete`。不自己给自己下结论。
 
 ### Swarm(并行委派)
 
