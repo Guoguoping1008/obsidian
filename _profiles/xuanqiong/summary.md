@@ -2,13 +2,13 @@
 type: profile-snapshot
 company: xuanqiong
 role: CEO
-created: 2026-12-13T23:08:33
+created: 2026-12-25T14:46:45
 tags: [meta, profile, snapshot]
 ---
 
 # 玄穹(xuanqiong) · CEO
 
-> Hermes profile 快照 —— 由 `export_profiles.py` 生成于 2026-12-13 23:08
+> Hermes profile 快照 —— 由 `export_profiles.py` 生成于 2026-12-25 14:46
 
 ## 基本信息
 
@@ -18,7 +18,7 @@ tags: [meta, profile, snapshot]
 | Profile ID | `xuanqiong` |
 | 角色 | **CEO** |
 | 工作目录 | `D:/Program Files/obsidian/db/obsidian/xuanqiong/` |
-| 模型 | MiniMax-M4(minimax-cn) |
+| 模型 | MiniMax-M3(minimax-cn) |
 | 默认状态 | active |
 
 ## 配置来源

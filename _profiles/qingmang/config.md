@@ -2,7 +2,7 @@
 type: profile-snapshot
 section: config
 company: qingmang
-created: 2026-12-13T23:08:33
+created: 2026-12-25T14:46:45
 source_path: "C:\Users\Administrator\AppData\Local\hermes\profiles\qingmang\config.yaml"
 tags: [meta, profile, config]
 ---

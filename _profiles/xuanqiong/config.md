@@ -2,7 +2,7 @@
 type: profile-snapshot
 section: config
 company: xuanqiong
-created: 2026-12-13T23:08:33
+created: 2026-12-25T14:46:45
 source_path: "C:\Users\Administrator\AppData\Local\hermes\profiles\xuanqiong\config.yaml"
 tags: [meta, profile, config]
 ---
@@ -19,7 +19,7 @@ hooks:
       command: C:/Users/Administrator/AppData/Local/hermes/agent-hooks/inject-ai-profile.py
       timeout: 20
 model:
-  default: MiniMax-M4
+  default: MiniMax-M3
   provider: minimax-cn
   base_url: https://api.minimaxi.com/anthropic
 database:
@@ -30,7 +30,7 @@ agent:
   workdir: D:/Program Files/obsidian/db/obsidian/xuanqiong
   profile_name: xuanqiong
   system_prompt: 始终使用简体中文回复：正文、总结、进度更新一律使用中文；用户的提问、命令、代码、标识符、文件路径和引用原文保持原样，不翻译。
-  reasoning_effort: max
+  reasoning_effort: high
 terminal:
   backend: local
   cwd: .
@@ -133,6 +133,7 @@ command_allowlist:
   - reverse shell via /dev/tcp or /dev/udp redirect
   - script execution via -e/-c flag
   - script execution via heredoc
+  - stop/restart system service
   - sudo with privilege flag (stdin/askpass/shell/list)
 plugins:
   enabled:
