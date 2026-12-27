@@ -2,13 +2,13 @@
 type: profile-snapshot
 company: qingmang
 role: CTO(RAG)
-created: 2026-12-25T14:46:45
+created: 2026-12-27T23:01:11
 tags: [meta, profile, snapshot]
 ---
 
 # 青芒(qingmang) · CTO(RAG)
 
-> Hermes profile 快照 —— 由 `export_profiles.py` 生成于 2026-12-25 14:46
+> Hermes profile 快照 —— 由 `export_profiles.py` 生成于 2026-12-27 23:01
 
 ## 基本信息
 
