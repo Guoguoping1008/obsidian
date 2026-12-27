@@ -6,8 +6,7 @@ assignee: qingmang
 created: 2026-12-06 23:20 by qingmang
 completed: 
 tags: ['kanban', 'qingmang', 'todo']
-synced_at: 2026-12-06T23:58:13
-workspace: scratch
+synced_at: 2026-12-28T04:20:33
 parents: "t_9201c760"
 ---
 
@@ -94,25 +93,6 @@ item["score"] = score_one(result)
 
 - 发现于 t_9201c760（灌库后重跑引用准确率基线）的触发器核查
 - 修好后 t_9201c760 才能安全重跑基线
-
-Comments (2):
-  [2026-12-06 23:20] qingmang: ⚠️ **本卡作废，请归档 —— 请改执行 t_7a4b59f0**
-
-建卡时误把 `parents=[t_9201c760]` 当成「关联」传了，结果本卡 `gated_by=t_9201c760`。而 t_9201c760 的触发器实测未满足（生产 D1 仍是旧索引 + QA API 429），将长期阻塞 → 本卡永远不会自动放行。
-
-更关键的是**方向反了**：本卡的修复必须在 t_9201c760 重跑基线**之前**完成（否则 429 期间重跑会把基线写坏）。gate 在下游卡上会形成死锁。
-
-已建等价替代卡 **t_7a4b59f0**（无 parents，`gated=false`，status=ready），内容与本卡一致并标注了本卡作废。
-  [2026-12-06 23:30] qingmang: 本卡已被 **t_7a4b59f0** 取代并完成，建议归档（作废）。
-
-t_f275849f 被 gate 在 t_9201c760 上，而 t_9201c760 的触发器（D1 未重灌 + 生产 LLM 429）长期不满足 —— 那张卡不会自动放行，修复却必须在重跑基线**之前**落地。
-
-实际修复已在 t_7a4b59f0 完成（commit `c8c8f1b`，本地未 push）：
-- `call_api` 识别 HTTP 200 业务错误体 → 抛 `RuntimeError` → `build_live` 记 `error`
-- `--update-baseline` 加写盘守卫：任一 error / 成功数<总数 / 全部引用为 0 → 拒绝写盘、基线字节不变、非零退出
-- 24 项 unittest 全绿 + 本地假 API e2e 12/12（旧版脚本复现写坏基线，新版拒绝且 39 引用原样保留）
-
-t_9201c760 已收到同一条说明。
 
 ---
 

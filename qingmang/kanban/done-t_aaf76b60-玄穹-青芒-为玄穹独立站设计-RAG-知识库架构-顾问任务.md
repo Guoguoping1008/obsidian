@@ -6,8 +6,7 @@ assignee: qingmang
 created: 2026-08-28 20:19 by user
 completed: 2026-08-28 20:20
 tags: ['kanban', 'qingmang', 'done']
-synced_at: 2026-12-05T16:15:55
-workspace: scratch
+synced_at: 2026-12-28T04:16:11
 ---
 
 # [玄穹→青芒] 为玄穹独立站设计 RAG 知识库架构(顾问任务)

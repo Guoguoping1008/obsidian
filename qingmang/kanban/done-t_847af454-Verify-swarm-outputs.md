@@ -6,8 +6,7 @@ assignee: qingmang:orchestrator
 created: 2026-08-28 20:29 by xuanqiong
 completed: 2026-08-28 20:44
 tags: ['kanban', 'qingmang:orchestrator', 'done']
-synced_at: 2026-12-05T16:16:36
-workspace: scratch
+synced_at: 2026-12-28T04:16:24
 parents: "t_1143961b,t_3cd32cbd,t_7b83deef,t_e9e081ac"
 children: "t_a5673598"
 ---

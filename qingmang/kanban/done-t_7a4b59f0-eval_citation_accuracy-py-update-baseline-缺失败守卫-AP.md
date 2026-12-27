@@ -6,7 +6,7 @@ assignee: qingmang
 created: 2026-12-06 23:20 by qingmang
 completed: 2026-12-06 23:30
 tags: ['kanban', 'qingmang', 'done']
-synced_at: 2026-12-06T23:58:18
+synced_at: 2026-12-28T04:20:35
 workspace: scratch @ C:\Users\Administrator\AppData\Local\hermes\kanban\boards\siliao\workspaces\t_7a4b59f0
 ---
 
@@ -92,9 +92,6 @@ item["score"] = score_one(result)
 
 - 发现于 t_9201c760（灌库后重跑引用准确率基线）的触发器核查
 - 修好后 t_9201c760 才能安全重跑基线
-
-Latest summary:
-基线写盘守卫已落地（commit c8c8f1b，本地未 push）：call_api 现在把 HTTP 200 的业务错误体（error 字段 / status>=400 / 缺 answer+citations）翻译成 RuntimeError，build_live 记 error 且成功路径显式写 error=None；--update-baseline 新增 baseline_write_blockers() 守卫——任一 error / 成功数<总数 / 全部引用为 0 即拒绝写盘、基线字节不变、非零退出（带 --no-gate 也非零），正常覆盖前留 .bak。验证：24 项 unittest 全绿 + 本地假 /api/qa 的真实子进程 e2e 12/12（旧版脚本复现「引用 39→0、error 未记录」，新版拒绝写盘且 39 引用原样保留；新测试套件跑在旧版脚本上必红），离线复算仍 exit 0（100.0% / 0.0% / 同步 15/15），仓库基线与报告 sha 未变。
 
 ---
 

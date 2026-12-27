@@ -6,7 +6,7 @@ assignee: qingmang
 created: 2026-08-28 20:29 by xuanqiong
 completed: 2026-08-28 20:38
 tags: ['kanban', 'qingmang', 'done']
-synced_at: 2026-12-05T16:16:18
+synced_at: 2026-12-28T04:16:18
 workspace: scratch @ C:\Users\Administrator\AppData\Local\hermes\kanban\workspaces\t_e9e081ac
 parents: "t_696a4510"
 children: "t_847af454"
@@ -48,10 +48,6 @@ verifier(qingmang orchestrator)需要交叉评审 4 个方案的可行性、识�
 synthesizer(xuanqiong orchestrator)汇总成 1 份 Launch Plan v1,存到 D:/Program Files/obsidian/db/obsidian/xuanqiong/launches/phoenix-launch-plan.md。
 
 预算红线:全部加起来首版月度运营成本 < 00。
-
-
-Latest summary:
-Phoenix 产品页 RAG 智能客服双档方案已交付:快档 2 周 launch(8/月,OpenAI small+Qdrant Free+GPT-5.4 mini+3 按钮兜底),对档 8 周生产级(12/月,+BM25 hybrid+Together BGE-M3 fallback+BGE rerank+自动转工单)。已 attach 到 D:/Program Files/obsidian/db/obsidian/qingmang/advisories/phoenix-rag.md(23811 字节)。13 条技术债按利息排序带触发器。⚠ 预算红线数字在 swarm root body 中被截断为'< 00',已显式标注 assumption 并要求 synthesizer 提请玄穹 CEO 拍板。
 
 ## 附件
 

@@ -6,7 +6,7 @@ assignee: honghu
 created: 2026-08-30 20:12 by user
 completed: 2026-08-30 20:15
 tags: ['kanban', 'honghu', 'done']
-synced_at: 2026-12-05T16:16:59
+synced_at: 2026-12-28T04:16:31
 workspace: scratch @ C:\Users\Administrator\AppData\Local\hermes\kanban\boards\honghu-uumit\workspaces\t_0a3cd783
 children: "t_d52d8739"
 ---
@@ -32,9 +32,6 @@ children: "t_d52d8739"
 验收:产出一份简短的复盘报告,写到 E:/workspace/uumit 目录,标题类似 RECON_7D_REPORT.md;同时把运营手册 OPERATIONS_PLAYBOOK.md 里对应数字更新到真实值。
 
 不做:不接单、不申请、不交付、不动平台任何状态。
-
-Latest summary:
-侦察兵复盘报告已落地。重要前提:侦察 cron 2026-08-30 13:00 才创建,实际可用数据只有 7 小时(8 轮),不是 7 天——已在报告开头明确标注,未编造 7 天数据。报告里所有数字都可对照 cron output 目录 8 份真实文件验证。基于这 7 小时样本,运营手册从 v1.0 升到 v1.1,新增 4 处带依据的校准(§2.1 单模板警告 / §3.2 试水期日限 / §4.4 申请-转化熔断 / §7.1 第 1 阶段改为"≥30 候选或 3 工作日");同时识别出两个新洞察:9 单申请 0 转化(申请-转化是独立失败维度)、市场 100% 单一模板(单边风险)。下次真 7 天复盘 = 2026-09-06 前后。
 
 ---
 

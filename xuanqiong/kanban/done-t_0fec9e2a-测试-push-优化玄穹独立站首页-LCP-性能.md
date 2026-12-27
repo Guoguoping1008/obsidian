@@ -6,8 +6,7 @@ assignee: xuanqiong
 created: 2026-08-28 20:56 by user
 completed: 2026-08-28 20:56
 tags: ['kanban', 'xuanqiong', 'done']
-synced_at: 2026-12-05T16:16:47
-workspace: scratch
+synced_at: 2026-12-28T04:16:27
 ---
 
 # 测试 push: 优化玄穹独立站首页 LCP 性能

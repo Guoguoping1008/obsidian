@@ -6,7 +6,7 @@ assignee: qingmang
 created: 2026-12-06 22:57 by qingmang
 completed: 2026-12-06 23:12
 tags: ['kanban', 'qingmang', 'done']
-synced_at: 2026-12-06T23:31:52
+synced_at: 2026-12-28T04:21:24
 workspace: scratch @ C:\Users\Administrator\AppData\Local\hermes\kanban\boards\siliao\workspaces\t_029c2a47
 parents: "t_fdcea625"
 children: "t_9201c760"
@@ -63,15 +63,6 @@ children: "t_9201c760"
 ## 触发原因
 
 t_fdcea625 交付时在验收脚本里发现：剥掉注释后表体 0 错录，不剥则 6 个错录词可被检索命中。
-
-
-Latest summary:
-ingest 读页即剥 HTML 注释（快档），索引全量重建：含注释条目 108→0，卡片点名的 6 个错录词全部从索引消失；文档级内容守恒 194/194 PASS、回归测试 16/16 PASS、verify_b2 0 FAIL/0 WARN。两笔提交 61e8b98（代码+测试）/ 4b5134f（索引+派生产物），本地未 push。
-
-Comments (1):
-  [2026-12-06 23:12] qingmang: hotspot: build/export/compliance_rules.json + build/export/substance_catalog.json + evals/minimax_retrieval_report.md —— 本卡全量重建了 data/index/minimax/（articles 3173→3164，15 个 id 消失 / 2 个新增），这三个并发 agent 的**未提交**产物若基于旧索引生成会过期。本卡按边界**未动**它们，也未夹带进提交（用私有索引 GIT_INDEX_FILE 提交，两笔提交共 17 个文件已核对）。若它们引用了已消失的 id，需重跑对应抽取器；已用 scan_dangling2.py 扫过，这三个文件当前**没有**引用已消失的 article_id。
-
-hotspot: build/export/seed.sql —— 本卡重生成过（gitignored，不入库），内容与新索引一致；灌库前不要用旧副本。
 
 ## 附件
 
