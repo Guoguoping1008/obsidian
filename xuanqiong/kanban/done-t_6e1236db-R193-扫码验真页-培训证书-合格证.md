@@ -2,20 +2,26 @@
 type: kanban-task
 kanban_id: t_6e1236db
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-11 10:20 by user
 completed: 2026-10-11 10:22
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T08:59:30
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:32:29
+children: "t_773062fd,t_d39da985"
 ---
 
 # R193: 扫码验真页(培训证书 + 合格证)
 
 **任务 ID**: `t_6e1236db`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-11 10:20 by user
-**完成时间**: 2026-10-11 10:22
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-11 10:20 by user  
+**完成时间**: 2026-10-11 10:22  
+
+## 子任务
+
+- `[[t_773062fd]]`
+- `[[t_d39da985]]`
 
 ## 任务描述
 

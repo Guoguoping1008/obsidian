@@ -2,20 +2,25 @@
 type: kanban-task
 kanban_id: t_fa871085
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-11 10:21 by user
 completed: 2026-10-11 10:23
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T09:00:15
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:32:50
+parents: "t_7b724e76"
 ---
 
 # R194.2 前端: scan-bind.vue + me 入口
 
 **任务 ID**: `t_fa871085`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-11 10:21 by user
-**完成时间**: 2026-10-11 10:23
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-11 10:21 by user  
+**完成时间**: 2026-10-11 10:23  
+
+## 父任务
+
+- `[[t_7b724e76]]`
 
 ## 任务描述
 

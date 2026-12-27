@@ -2,20 +2,25 @@
 type: kanban-task
 kanban_id: t_b9a2de55
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-11 01:46 by user
 completed: 2026-10-11 01:47
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T08:59:10
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:32:20
+parents: "t_a63bfab4"
 ---
 
 # R190.uniapp 前端: 登录页加用户名密码 Tab + api + store
 
 **任务 ID**: `t_b9a2de55`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-11 01:46 by user
-**完成时间**: 2026-10-11 01:47
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-11 01:46 by user  
+**完成时间**: 2026-10-11 01:47  
+
+## 父任务
+
+- `[[t_a63bfab4]]`
 
 ## 任务描述
 

@@ -2,20 +2,26 @@
 type: kanban-task
 kanban_id: t_dcbf088e
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-11 10:20 by user
 completed: 2026-10-11 10:22
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T08:59:26
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:32:28
+children: "t_99aedbb5,t_a1e23da8"
 ---
 
 # R191: 登录页加忘记密码流程
 
 **任务 ID**: `t_dcbf088e`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-11 10:20 by user
-**完成时间**: 2026-10-11 10:22
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-11 10:20 by user  
+**完成时间**: 2026-10-11 10:22  
+
+## 子任务
+
+- `[[t_99aedbb5]]`
+- `[[t_a1e23da8]]`
 
 ## 任务描述
 

@@ -2,20 +2,25 @@
 type: kanban-task
 kanban_id: t_8f4c4b97
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-10 22:33 by user
 completed: 2026-10-10 23:11
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T09:01:14
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:33:16
+parents: "t_3a28ed44"
 ---
 
 # 01.3 服务 Tab 顶部三 Tab(我要预约/接单大厅/我的订单)实现
 
 **任务 ID**: `t_8f4c4b97`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-10 22:33 by user
-**完成时间**: 2026-10-10 23:11
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-10 22:33 by user  
+**完成时间**: 2026-10-10 23:11  
+
+## 父任务
+
+- `[[t_3a28ed44]]`
 
 ## 任务描述
 

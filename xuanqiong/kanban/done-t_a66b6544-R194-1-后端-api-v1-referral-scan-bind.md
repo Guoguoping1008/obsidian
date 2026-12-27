@@ -2,20 +2,25 @@
 type: kanban-task
 kanban_id: t_a66b6544
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-11 10:21 by user
 completed: 2026-10-11 10:23
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T09:00:11
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:32:48
+parents: "t_7b724e76"
 ---
 
 # R194.1 后端: /api/v1/referral/scan-bind
 
 **任务 ID**: `t_a66b6544`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-11 10:21 by user
-**完成时间**: 2026-10-11 10:23
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-11 10:21 by user  
+**完成时间**: 2026-10-11 10:23  
+
+## 父任务
+
+- `[[t_7b724e76]]`
 
 ## 任务描述
 

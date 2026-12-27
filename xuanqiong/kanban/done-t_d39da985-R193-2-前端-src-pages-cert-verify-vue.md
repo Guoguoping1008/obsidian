@@ -2,20 +2,25 @@
 type: kanban-task
 kanban_id: t_d39da985
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-11 10:21 by user
 completed: 2026-10-11 10:23
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T09:00:07
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:32:46
+parents: "t_6e1236db"
 ---
 
 # R193.2 前端: src/pages/cert/verify.vue
 
 **任务 ID**: `t_d39da985`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-11 10:21 by user
-**完成时间**: 2026-10-11 10:23
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-11 10:21 by user  
+**完成时间**: 2026-10-11 10:23  
+
+## 父任务
+
+- `[[t_6e1236db]]`
 
 ## 任务描述
 

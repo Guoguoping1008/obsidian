@@ -2,20 +2,25 @@
 type: kanban-task
 kanban_id: t_5c3f34a6
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-11 10:21 by user
 completed: 2026-10-11 10:23
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T08:59:42
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:32:35
+children: "t_ff219ff7"
 ---
 
 # R196: 扫码加购
 
 **任务 ID**: `t_5c3f34a6`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-11 10:21 by user
-**完成时间**: 2026-10-11 10:23
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-11 10:21 by user  
+**完成时间**: 2026-10-11 10:23  
+
+## 子任务
+
+- `[[t_ff219ff7]]`
 
 ## 任务描述
 

@@ -2,20 +2,25 @@
 type: kanban-task
 kanban_id: t_6cda359e
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-10 22:34 by user
 completed: 2026-10-11 00:12
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T08:57:19
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:31:31
+parents: "t_5f5146cf"
 ---
 
 # 11.3 实训报名 / 考试认证 / 证书管理
 
 **任务 ID**: `t_6cda359e`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-10 22:34 by user
-**完成时间**: 2026-10-11 00:12
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-10 22:34 by user  
+**完成时间**: 2026-10-11 00:12  
+
+## 父任务
+
+- `[[t_5f5146cf]]`
 
 ## 任务描述
 

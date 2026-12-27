@@ -2,20 +2,25 @@
 type: kanban-task
 kanban_id: t_54dbecd9
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-10 22:33 by user
 completed: 2026-10-11 01:08
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T09:02:40
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:33:54
+parents: "t_941a0734"
 ---
 
 # 04.5 补贴账户与抵扣集销服务费
 
 **任务 ID**: `t_54dbecd9`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-10 22:33 by user
-**完成时间**: 2026-10-11 01:08
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-10 22:33 by user  
+**完成时间**: 2026-10-11 01:08  
+
+## 父任务
+
+- `[[t_941a0734]]`
 
 ## 任务描述
 

@@ -2,20 +2,25 @@
 type: kanban-task
 kanban_id: t_5ca9b6db
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-10 22:34 by user
 completed: 2026-10-10 22:47
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T09:04:19
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:34:39
+parents: "t_37cf0ca4"
 ---
 
 # 14.8 队伍会员机制(月/季/年 + 多等级)
 
 **任务 ID**: `t_5ca9b6db`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-10 22:34 by user
-**完成时间**: 2026-10-10 22:47
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-10 22:34 by user  
+**完成时间**: 2026-10-10 22:47  
+
+## 父任务
+
+- `[[t_37cf0ca4]]`
 
 ## 任务描述
 

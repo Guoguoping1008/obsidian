@@ -2,20 +2,25 @@
 type: kanban-task
 kanban_id: t_a1e23da8
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-11 10:21 by user
 completed: 2026-10-11 10:23
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T08:59:59
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:32:42
+parents: "t_dcbf088e"
 ---
 
 # R191.2 前端: 登录页 forgot 模式 2 步骤
 
 **任务 ID**: `t_a1e23da8`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-11 10:21 by user
-**完成时间**: 2026-10-11 10:23
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-11 10:21 by user  
+**完成时间**: 2026-10-11 10:23  
+
+## 父任务
+
+- `[[t_dcbf088e]]`
 
 ## 任务描述
 

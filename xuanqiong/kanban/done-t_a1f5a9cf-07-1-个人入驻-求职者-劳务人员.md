@@ -2,20 +2,25 @@
 type: kanban-task
 kanban_id: t_a1f5a9cf
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-10 22:33 by user
 completed: 2026-10-10 23:27
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T08:58:29
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:32:02
+parents: "t_6a169899"
 ---
 
 # 07.1 个人入驻(求职者/劳务人员)
 
 **任务 ID**: `t_a1f5a9cf`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-10 22:33 by user
-**完成时间**: 2026-10-10 23:27
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-10 22:33 by user  
+**完成时间**: 2026-10-10 23:27  
+
+## 父任务
+
+- `[[t_6a169899]]`
 
 ## 任务描述
 

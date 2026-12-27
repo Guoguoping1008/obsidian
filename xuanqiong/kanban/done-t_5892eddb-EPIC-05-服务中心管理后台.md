@@ -2,20 +2,27 @@
 type: kanban-task
 kanban_id: t_5892eddb
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-10 22:30 by user
 completed: 2026-10-10 23:40
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T08:57:27
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:31:34
+children: "t_4b10022a,t_6c1b9a6c,t_a8d15aa1"
 ---
 
 # EPIC-05: 服务中心管理后台
 
 **任务 ID**: `t_5892eddb`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-10 22:30 by user
-**完成时间**: 2026-10-10 23:40
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-10 22:30 by user  
+**完成时间**: 2026-10-10 23:40  
+
+## 子任务
+
+- `[[t_4b10022a]]`
+- `[[t_6c1b9a6c]]`
+- `[[t_a8d15aa1]]`
 
 ## 结果摘要
 

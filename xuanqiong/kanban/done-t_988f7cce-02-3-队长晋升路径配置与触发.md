@@ -2,20 +2,25 @@
 type: kanban-task
 kanban_id: t_988f7cce
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-10 22:33 by user
 completed: 2026-10-11 01:08
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T09:01:30
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:33:23
+parents: "t_f580e898"
 ---
 
 # 02.3 队长晋升路径配置与触发
 
 **任务 ID**: `t_988f7cce`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-10 22:33 by user
-**完成时间**: 2026-10-11 01:08
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-10 22:33 by user  
+**完成时间**: 2026-10-11 01:08  
+
+## 父任务
+
+- `[[t_f580e898]]`
 
 ## 任务描述
 

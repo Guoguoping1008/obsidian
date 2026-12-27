@@ -2,20 +2,25 @@
 type: kanban-task
 kanban_id: t_1dc65792
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-11 01:46 by user
 completed: 2026-10-11 01:47
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T08:58:57
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:32:14
+parents: "t_a63bfab4"
 ---
 
 # R190.1a 数据层: user.password 列 + User实体字段
 
 **任务 ID**: `t_1dc65792`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-11 01:46 by user
-**完成时间**: 2026-10-11 01:47
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-11 01:46 by user  
+**完成时间**: 2026-10-11 01:47  
+
+## 父任务
+
+- `[[t_a63bfab4]]`
 
 ## 任务描述
 

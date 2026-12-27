@@ -2,20 +2,25 @@
 type: kanban-task
 kanban_id: t_5f64cdff
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-10 22:33 by user
 completed: 2026-10-11 00:32
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T08:58:16
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:31:56
+parents: "t_c8a064da"
 ---
 
 # 06.6 推荐中心小程序端 3 页面
 
 **任务 ID**: `t_5f64cdff`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-10 22:33 by user
-**完成时间**: 2026-10-11 00:32
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-10 22:33 by user  
+**完成时间**: 2026-10-11 00:32  
+
+## 父任务
+
+- `[[t_c8a064da]]`
 
 ## 任务描述
 
@@ -24,9 +29,6 @@ synced_at: 2026-11-25T08:58:16
 ## 结果摘要
 
 uniapp pages/referral/commissions.vue + pages/sys/commission-ranking.vue + pages/labor/team-commission.vue 3 页面均已实装,佣金展示/明细/排行完整覆盖 PRD §6.6。
-
-Comments (1):
-  [2026-10-10 22:47] erupt: [2026-10-10] 覆盖率扫描未确认:uniapp share-code 关键词未命中,可能只完成部分页面。需人工核对推荐中心/团队看板/抽佣明细三页面是否完整。等用户单独拍板。
 
 ---
 

@@ -2,20 +2,25 @@
 type: kanban-task
 kanban_id: t_011b7397
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-11 10:21 by user
 completed: 2026-10-11 10:23
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T09:00:23
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:32:53
+parents: "t_caa6db82"
 ---
 
 # R195.2 vite include jsqr + 2 页面接入
 
 **任务 ID**: `t_011b7397`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-11 10:21 by user
-**完成时间**: 2026-10-11 10:23
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-11 10:21 by user  
+**完成时间**: 2026-10-11 10:23  
+
+## 父任务
+
+- `[[t_caa6db82]]`
 
 ## 任务描述
 

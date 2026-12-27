@@ -2,20 +2,25 @@
 type: kanban-task
 kanban_id: t_cacc1895
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-10 22:34 by user
 completed: 2026-10-11 01:09
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T09:03:21
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:34:13
+parents: "t_b7188ea8"
 ---
 
 # 13.5 消费者下单(有/无自提点分支)
 
 **任务 ID**: `t_cacc1895`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-10 22:34 by user
-**完成时间**: 2026-10-11 01:09
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-10 22:34 by user  
+**完成时间**: 2026-10-11 01:09  
+
+## 父任务
+
+- `[[t_b7188ea8]]`
 
 ## 任务描述
 

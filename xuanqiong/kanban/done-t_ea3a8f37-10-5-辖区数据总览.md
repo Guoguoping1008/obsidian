@@ -2,20 +2,25 @@
 type: kanban-task
 kanban_id: t_ea3a8f37
 status: done
-assignee: xuanqiong
+assignee: 
 created: 2026-10-10 22:34 by user
 completed: 2026-10-11 00:00
-tags: ["kanban", "xuanqiong", "done"]
-synced_at: 2026-11-25T08:57:07
+tags: ['kanban', '', 'done']
+synced_at: 2026-12-28T04:31:25
+parents: "t_9267029e"
 ---
 
 # 10.5 辖区数据总览
 
 **任务 ID**: `t_ea3a8f37`  
 **状态**: `done`  
-**负责人**: `[[xuanqiong]]`
-**创建时间**: 2026-10-10 22:34 by user
-**完成时间**: 2026-10-11 00:00
+**负责人**: `[[]]`  
+**创建时间**: 2026-10-10 22:34 by user  
+**完成时间**: 2026-10-11 00:00  
+
+## 父任务
+
+- `[[t_9267029e]]`
 
 ## 任务描述
 
